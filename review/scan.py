@@ -43,8 +43,49 @@ TR = re.compile(r'<tr\b[^>]*>(.*?)</tr>', re.S | re.I)
 ANCHOR = re.compile(r'<a\b[^>]*href="https://music\.yandex\.(?:ru|com|by|kz|uz)/(?:album/\d+/)?(artist|track)/(\d+)"[^>]*>(.*?)</a>', re.I | re.S)
 LINK = re.compile(r'\[((?:\\.|[^\]\\]){1,320})\]\(https://music\.yandex\.(?:ru|com|by|kz|uz)/(?:album/\d+/)?(artist|track)/(\d+)\)')
 FOCUS = ('157343141', '147249589', '135337934', '114088774')
-# The displayed length refers only to the standard Spotify release.
-SPOTIFY = {'114088774': ('476dvxGAAmX276frToEqcy', 184000)}
+# Primary Spotify edition and displayed length. Additional editions are listed in 3g0th2002.csv.
+SPOTIFY = {
+    '114088774': ('476dvxGAAmX276frToEqcy', 184000),
+    '800002002000001': ('1QKOOGxybfFbr9CyIMACSD', 101000),
+    '157343141': ('4rsCAX712ocsIj8e5Ki1Ay', 96000),
+    '147249589': ('5nbzPObDfYcbN9Pt2tqssQ', 125000),
+    '800002002000002': ('3K2qvENS3ThqJt3fFtIeGx', 130000),
+    '800002002000003': ('2cjRk8pHJmAOoyRUBut6HO', 146000),
+    '135337934': ('4TZFCd8KlukOhQQu5mDei1', 160000),
+    '800002002000004': ('5Jrmb4KVPwSw7v0hCLspZv', 117000),
+    '800002002000005': ('2Xtr6uIQgUfKJiU16mOj6x', 174000),
+    '800002002000006': ('1pmXOqKZi8zNW8AK3U8SRC', 149000),
+    '800002002000007': ('5f8zzWe4cMe1J8eKMUPnEL', 135000),
+    '800002002000008': ('1zNAKbjtriEHbZkJLtkn09', 228000),
+    '800002002000009': ('6E4nzNL7n9QdRJO7efM6Av', 172000),
+    '800002002000010': ('2TJ13VnTsFL0nBPFlfPioW', 102000),
+    '800002002000011': ('1530DZSbF3GiDYVnb4d6Zb', 251000),
+    '800002002000012': ('6D7vYNqjEgUyMX2g6WuARF', 230000),
+    '800002002000013': ('6mFljRdk1vgME8kGG0atIu', 138000),
+    '800002002000014': ('3h1DJb8g73iH7JtESQ0dBc', 162000),
+    '800002002000015': ('6776uvDf1CZ7KkJB4i6PjB', 101000),
+    '800002002000016': ('4BgAYDNEMC7oyXQS4O0ZrQ', 124000),
+    '800002002000017': ('44vV7TkvE7ZIPPNDrjxgOo', 142000),
+    '800002002000018': ('3U1bzfzIJuFKc8FqU7Hemj', 119000),
+    '800002002000019': ('02Nf5LWh5fDwPtw3Qjoupf', 138000),
+    '800002002000020': ('6RdBZBHvgSxVnNd8y5e5LE', 89000),
+    '800002002000021': ('4E6rlsOscMlSbQ4OknZACb', 137000),
+    '800002002000022': ('1yHbHCWWJXkRTO1KyKyyct', 120000),
+    '800002002000023': ('7xs9Kgs6qUJCHZv0pScGEX', 111000),
+    '800002002000024': ('7FRWmEiTxILedyGrzyjf1p', 114000),
+    '800002002000025': ('21yQatAZTU8hmXvWMyt8mb', 180000),
+    '800002002000026': ('4rtlY5sTZbJ5DN5pxHWtEB', 131000),
+    '800002002000027': ('7KIij1MTLDJJ6wxybfvftv', 148000),
+    '800002002000028': ('5krwdyokWFmT2H7ik4TrHx', 140000),
+    '800002002000029': ('1SlSchzK5zgo7mrQ1YRDee', 123000),
+    '800002002000030': ('01ZztghVUqMpTpsA51k4yx', 127000),
+    '800002002000031': ('7s0DBclm1ISQRiHZdNkZZ4', 103000),
+    '800002002000032': ('50ZlBY39XrdQUHzA4RGBm8', 116000),
+    '800002002000033': ('1fkdNL4c6PX0tUR6lqoobo', 108000),
+    '800002002000034': ('0wV2iIcankqQBX77gnjF95', 201000),
+    '800002002000035': ('2lRzFSxowp1RbtQNYZk2DB', 178000),
+    '800002002000036': ('6Fn5BEi3ozWUCLfJsSidnw', 135000),
+}
 
 
 class NoRedirect(HTTPRedirectHandler):
