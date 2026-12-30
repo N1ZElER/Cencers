@@ -1,0 +1,77 @@
+name: Cencers · проверка тегов 3g0th2002
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cencers-3g0th-tags-once.yml']
+permissions:
+  contents: read
+jobs:
+  metadata:
+    if: github.repository == 'N1ZElER/Cencers' && github.event.before == 'b1870e22b5744c3a400efe131209153aa8aa5f9d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    name: 3g0th2002 tags
+    steps:
+      - name: Prepare metadata reader
+        run: python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/reader" mutagen==1.47.0
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tracks/135337934
+            /tracks/135337934.mp3
+            /tracks/147249589.m4a
+            /tracks/157343141.m4a
+            /tracks/800002002000001.m4a
+            /tracks/800002002000002.m4a
+            /tracks/800002002000003.m4a
+            /tracks/800002002000003.mp3
+            /tracks/800002002000004.mp3
+            /tracks/800002002000005.mp3
+            /tracks/800002002000006.mp3
+            /tracks/800002002000007.mp3
+            /tracks/800002002000008.mp3
+            /tracks/800002002000010.mp3
+            /tracks/800002002000011.mp3
+            /tracks/800002002000012.mp3
+            /tracks/800002002000014.mp3
+            /tracks/800002002000015.mp3
+            /tracks/800002002000020.mp3
+            /tracks/800002002000022.mp3
+            /tracks/800002002000023.mp3
+            /tracks/800002002000027.mp3
+      - name: Inspect title, artist and duration
+        run: |
+          python3 -I - <<'PY'
+          import json, math, os, re, sys
+          from pathlib import Path
+          sys.path.insert(0, os.path.join(os.environ['RUNNER_TEMP'],'reader'))
+          import mutagen
+          def field(obj, key):
+              values = obj.get(key, [])
+              if not isinstance(values, (tuple,list)):
+                  values = [values]
+              out = []
+              for item in values[:16]:
+                  s = ' '.join(str(item).split())[:250]
+                  if s and '://' not in s and s not in out:
+                      out.append(s)
+              return out
+          for p in sorted(Path('tracks').iterdir()):
+              if p.is_symlink() or not p.is_file() or not re.fullmatch(r'[0-9a-z-]+(?:\.(?:mp3|flac|m4a))?',p.name):
+                  continue
+              row = [p.name, '', [], 0, '', '']
+              try:
+                  f = mutagen.File(p, easy=True)
+                  if f is not None:
+                      row[3] = round(f.info.length * 1000)
+                      row[4] = type(f).__name__
+                      row[5] = p.open('rb').read(12)[4:8] == b'ftyp'
+                      row[1] = (field(f,'title') or [''])[0]
+                      row[2] = field(f,'artist') or field(f,'albumartist')
+              except Exception:
+                  pass
+              print('CENCERS_META ' + json.dumps(row,ensure_ascii=True))
+          PY
