@@ -1,0 +1,84 @@
+name: Cencers · длительность 3g0th2002
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cencers-3g0th-probe-once.yml']
+permissions:
+  contents: read
+jobs:
+  metadata:
+    if: github.repository == 'N1ZElER/Cencers' && github.event.before == 'd28186eeab484a0003d8990c86ff51ddf79848ab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    name: 3g0th2002 probe
+    steps:
+      - name: Prepare metadata reader
+        run: python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/reader" imageio-ffmpeg==0.6.0
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tracks/135337934
+            /tracks/135337934.mp3
+            /tracks/147249589.m4a
+            /tracks/157343141.m4a
+            /tracks/800002002000001.m4a
+            /tracks/800002002000002.m4a
+            /tracks/800002002000003.m4a
+            /tracks/800002002000003.mp3
+            /tracks/800002002000004.mp3
+            /tracks/800002002000005.mp3
+            /tracks/800002002000006.mp3
+            /tracks/800002002000007.mp3
+            /tracks/800002002000008.mp3
+            /tracks/800002002000010.mp3
+            /tracks/800002002000011.mp3
+            /tracks/800002002000012.mp3
+            /tracks/800002002000014.mp3
+            /tracks/800002002000015.mp3
+            /tracks/800002002000020.mp3
+            /tracks/800002002000022.mp3
+            /tracks/800002002000023.mp3
+            /tracks/800002002000027.mp3
+      - name: Check duration and edge silence
+        run: |
+          python3 -I - <<'PY'
+          import json, os, re, sys, subprocess
+          from pathlib import Path
+          sys.path.insert(0, os.path.join(os.environ['RUNNER_TEMP'],'reader'))
+          import imageio_ffmpeg
+          binary = imageio_ffmpeg.get_ffmpeg_exe()
+          def ms(value):
+              return round(float(value)*1000)
+          for p in sorted(Path('tracks').iterdir()):
+              if p.is_symlink() or not p.is_file() or not re.fullmatch(r'[0-9]+(?:\.(?:mp3|m4a))?', p.name):
+                  continue
+              row = [p.name, 0, 0, -1, 0, 0, 0]
+              try:
+                  fmt = 'mov' if p.suffix == '.m4a' else 'mp3'
+                  run = subprocess.run([binary, '-nostdin','-hide_banner','-nostats','-xerror','-progress','pipe:1',
+                     '-protocol_whitelist','file','-f',fmt,'-i',str(p),'-map','0:a:0',
+                     '-af','silencedetect=noise=-50dB:d=0.15','-f','null','-'],
+                     stdin=subprocess.DEVNULL, capture_output=True, timeout=30)
+                  log = run.stderr.decode('utf-8','replace')
+                  row[3] = run.returncode
+                  hit = re.search(r'Duration:\s*(\d+):(\d+):(\d+\.\d+)',log)
+                  if hit:
+                      row[1] = int(hit[1])*3600000+int(hit[2])*60000+ms(hit[3])
+                  ends = re.findall(rb'^out_time_us=(\d+)', run.stdout, re.M)
+                  if ends:
+                      row[2]=round(int(ends[-1])/1000)
+                  starts = re.findall(r'silence_start: ([0-9.]+)',log)
+                  stops = re.findall(r'silence_end: ([0-9.]+)',log)
+                  if starts and stops:
+                      if ms(starts[0])<=50:
+                          row[4]=ms(stops[0])
+                      if abs(ms(stops[-1])-row[2])<=100:
+                          row[5]=max(0,row[2]-ms(starts[-1]))
+                  row[6]=int('progress=end' in run.stdout.decode('ascii','replace'))
+              except Exception:
+                  row[3]=-1
+              print('CENCERS_META ' + json.dumps(row))
+          PY
