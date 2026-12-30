@@ -1,0 +1,94 @@
+name: Cencers · копии 3g0th2002 для Spotify
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cencers-3g0th-fit-once.yml']
+permissions:
+  contents: write
+jobs:
+  metadata:
+    if: github.repository == 'N1ZElER/Cencers' && github.event.before == '5a23bcc7e5958e94195f808d61f1764f1b31ce0a'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    name: Prepare four copies
+    steps:
+      - name: Prepare FFmpeg
+        run: python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/reader" imageio-ffmpeg==0.6.0
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tracks/147249589.m4a
+            /tracks/157343141.m4a
+            /tracks/800002002000002.m4a
+            /tracks/800002002000023.mp3
+      - name: Fit and verify four copies, keep originals
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os, re, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, os.path.join(os.environ['RUNNER_TEMP'],'reader'))
+          import imageio_ffmpeg
+          binary = imageio_ffmpeg.get_ffmpeg_exe()
+          def sha(b):
+              return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
+          dest = Path(os.environ['RUNNER_TEMP'])/'fitted'
+          dest.mkdir(exist_ok=True)
+          report = {}
+          for name, original, target, actual in [["147249589.m4a","ddf7232febb9d2023a54d9c45ade4c6df54f376f",125500,119327],["157343141.m4a","039f6029fdaa5cc11b5bbdd19c3ac1c1a029d769",96500,113708],["800002002000002.m4a","aa93c40b82d1eaeac675951e75691d143bcc4b82",130500,133352],["800002002000023.mp3","7c06c198df4e65d917ef34f7219942a3ef80d5ae",112050,120388]]:
+              source = Path('tracks')/name
+              assert not source.is_symlink() and sha(source.read_bytes())==original
+              key=source.stem
+              trim = name.endswith('.mp3')
+              out = dest/key
+              kind = 'mp3' if trim else 'flac'
+              args = [binary, '-nostdin', '-hide_banner','-v','error','-xerror','-protocol_whitelist','file',
+                      '-f','mp3' if trim else 'mov','-i',str(source),'-map','0:a:0','-map_metadata','-1']
+              if trim:
+                  # Keep 148 ms of measured trailing silence. Copy the MP3 frames without re-encoding.
+                  args += ['-t',str(target/1000),'-c:a','copy','-id3v2_version','3']
+              else:
+                  args += ['-af',f'atempo={actual/target:.9f}','-c:a','flac','-sample_fmt','s16','-compression_level','5']
+              subprocess.run(args+['-f',kind,'-y',str(out)],check=True,timeout=75)
+              data = out.read_bytes()
+              assert 500000<len(data)<50000000
+              if trim: assert data.startswith(b'ID3') or (data[0]==255 and data[1]&0xe6==0xe2)
+              else: assert data.startswith(b'fLaC')
+              run = subprocess.run([binary,'-nostdin','-hide_banner','-xerror','-nostats','-progress','pipe:1',
+                  '-protocol_whitelist','file','-f',kind,'-i',str(out),'-map','0:a:0','-f','null','-'],
+                  check=True,capture_output=True,timeout=60)
+              hit = re.search(rb'Duration:\s*(\d+):(\d+):(\d+\.\d+)',run.stderr)
+              duration=int(hit[1])*3600000+int(hit[2])*60000+round(float(hit[3])*1000)
+              decoded=round(int(re.findall(rb'^out_time_us=(\d+)',run.stdout,re.M)[-1])/1000)
+              assert b'progress=end' in run.stdout and abs(duration-target)<250 and abs(decoded-target)<250
+              report[key]=[sha(data),len(data),duration,decoded,kind]
+              print('VERIFIED',key,duration,decoded)
+          (dest/'report.json').write_text(json.dumps(report))
+          PY
+      - name: Store four verified blobs in Cencers without changing any refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import base64, hashlib, json, os, subprocess, time
+          from pathlib import Path
+          dest = Path(os.environ['RUNNER_TEMP'])/'fitted'
+          report = json.loads((dest/'report.json').read_text())
+          assert sorted(report)==["147249589","157343141","800002002000002","800002002000023"]
+          for key, info in report.items():
+              data=(dest/key).read_bytes()
+              assert len(data)==info[1] and hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==info[0]
+              doc=json.dumps({'content':base64.b64encode(data).decode('ascii'),'encoding':'base64'}).encode()
+              for attempt in range(3):
+                  try:
+                      r=subprocess.run(['gh','api','--method','POST','repos/N1ZElER/Cencers/git/blobs','--input','-'],
+                          input=doc,capture_output=True,timeout=95,check=True)
+                      assert json.loads(r.stdout)['sha']==info[0]
+                      print('CENCERS_FIT '+json.dumps([key]+info),flush=True)
+                      break
+                  except (subprocess.SubprocessError,ValueError):
+                      if attempt==2:raise
+                      time.sleep(4)
+          PY
