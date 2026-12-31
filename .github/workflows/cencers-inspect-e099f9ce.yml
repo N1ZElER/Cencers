@@ -1,0 +1,190 @@
+name: Cencers · проверка загруженных записей
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cencers-inspect-e099f9ce.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'N1ZElER/Cencers' && github.event.before == 'e099f9ce10ab9bc29578ccaab3cb854571f40bb4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Prepare metadata tools
+        run: python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/reader" imageio-ffmpeg==0.6.0 mutagen==1.47.0
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tracks/30212993.mp3
+            /tracks/30212994.mp3
+            /tracks/30212999.mp3
+            /tracks/30213002.mp3
+            /tracks/36360201.mp3
+            /tracks/36360202.mp3
+            /tracks/36360203.mp3
+            /tracks/36360205.mp3
+            /tracks/46489657.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_аспекты.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_доза.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_интроверт.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_мозги.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_нюдсы.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_приоритет.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_просветление.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_тиффани.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_хиппи.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_эйфелева_башня.mp3
+            /tracks/FENDIGLOCK/ECSTASY/fendiglock_японская_фанта.mp3
+            /tracks/FENDIGLOCK/OXANA_RADIO/fendiglock_rasta.mp3
+            /tracks/FENDIGLOCK/OXANA_RADIO/fendiglock_выше.mp3
+            /tracks/FENDIGLOCK/OXANA_RADIO/fendiglock_крикет.mp3
+            /tracks/FENDIGLOCK/OXANA_RADIO/fendiglock_куни.mp3
+            /tracks/FENDIGLOCK/PLL_PARTY/fendiglock_ysl_denim.mp3
+            /tracks/FENDIGLOCK/PLL_PARTY/fendiglock_восемь.mp3
+            /tracks/FENDIGLOCK/PLL_PARTY/fendiglock_медленно.mp3
+            /tracks/FENDIGLOCK/PLL_PARTY/fendiglock_пока.mp3
+            /tracks/FENDIGLOCK/PLL_PARTY/fendiglock_синие_мигалки.mp3
+            /tracks/FENDIGLOCK/RUPLUGG/fendiglock_ahegao.mp3
+            /tracks/FENDIGLOCK/RUPLUGG/fendiglock_larisa_flow.mp3
+            /tracks/FENDIGLOCK/RUPLUGG/fendiglock_lolita.mp3
+            /tracks/FENDIGLOCK/RUPLUGG/fendiglock_mozart.mp3
+            /tracks/FENDIGLOCK/RUPLUGG/fendiglock_в_джинсах.mp3
+            /tracks/FENDIGLOCK/RUPLUGG/fendiglock_не_такой.mp3
+            /tracks/FENDIGLOCK/RUPLUGG/fendiglock_устал.mp3
+            /tracks/FENDIGLOCK/TRENDSETTER/fendiglock_goofy.mp3
+            /tracks/FENDIGLOCK/TRENDSETTER/fendiglock_в_отеле.mp3
+            /tracks/FENDIGLOCK/TRENDSETTER/fendiglock_движет.mp3
+            /tracks/FENDIGLOCK/TRENDSETTER/fendiglock_запад.mp3
+            /tracks/FENDIGLOCK/TRENDSETTER/fendiglock_лучше.mp3
+            /tracks/FENDIGLOCK/TRENDSETTER/fendiglock_рандеву.mp3
+            /tracks/FENDIGLOCK/TRENDSETTER/fendiglock_шанс.mp3
+            /tracks/bla_bla_land_sovm_s_thomas_mraz_feat_thomas_mraz_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3
+            /tracks/block_star_benkroll_yselover_pro.mp3
+            /tracks/block_star_boom_breezey_muzik_prod.mp3
+            /tracks/block_star_feat_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3
+            /tracks/block_star_nichego_ili_vse_li.mp3
+            /tracks/block_star_salyut_lil_smooky_prod.mp3
+            /tracks/block_star_soundcloud_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3
+            /tracks/block_star_tot_samyy_tip_lil.mp3
+            /tracks/block_star_ya_dal_ey_shans_prod_by_breezey_muzik_and_lil_smooky.mp3
+            /tracks/deti_rave_aaaa.mp3
+            /tracks/deti_rave_bbbb.mp3
+            /tracks/deti_rave_china_town_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3
+            /tracks/deti_rave_sensation_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3
+            /tracks/deti_rave_soundcloud_forhub.mp3
+            /tracks/deti_rave_soundcloud_forhub_soundcloud.mp3
+            /tracks/deti_rave_soundcloud_forhub_soundcloud2.mp3
+            /tracks/deti_rave_soundcloud_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3
+            /tracks/deti_rave_sss.mp3
+            /tracks/ecstasy_fendiglock_tiffani.mp3
+            /tracks/ecstasy_fendiglock_yaponskaya_fanta.mp3
+            /tracks/ecstasy_svyatoy_istochnik_outro.mp3
+            /tracks/fendiglock_gle.mp3
+            /tracks/fendiglock_s3x_deleted_bolno.mp3
+            /tracks/fendiglock_s3x_deleted_botegga.mp3
+            /tracks/fendiglock_s3x_deleted_kak_frik_feat_thrill_pill.mp3
+            /tracks/fendiglock_s3x_deleted_resnitsy_feat_hofmannita.mp3
+            /tracks/fendiglock_s3x_deleted_salvador_dali.mp3
+            /tracks/fendiglock_soundcloud_god.mp3
+            /tracks/fendiglock_в_очередной_раз.mp3
+            /tracks/fendiglock_вечно_занят.mp3
+            /tracks/fendiglock_воспоминания.mp3
+            /tracks/fendiglock_дорогое.mp3
+            /tracks/morphy_morphy_dry_lips_freestyle.mp3
+            /tracks/oxana_radio_fendiglock_kriket.mp3
+            /tracks/oxana_radio_fendiglock_kuni.mp3
+            /tracks/oxana_radio_fendiglock_rasta.mp3
+            /tracks/oxana_radio_fendiglock_vyshe.mp3
+            /tracks/pll_party_fendiglock_medlenno.mp3
+            /tracks/pll_party_fendiglock_poka.mp3
+            /tracks/pll_party_fendiglock_sinie_migalki.mp3
+            /tracks/pll_party_fendiglock_vosem.mp3
+            /tracks/pll_party_fendiglock_ysl_denim.mp3
+            /tracks/ruplugg_axerao_sefon_pro.mp3
+            /tracks/ruplugg_fendiglock_larisa_flow.mp3
+            /tracks/ruplugg_fendiglock_lolita.mp3
+            /tracks/ruplugg_fendiglock_mozart.mp3
+            /tracks/ruplugg_fendiglock_ne_takoy.mp3
+            /tracks/ruplugg_fendiglock_ustal.mp3
+            /tracks/ruplugg_fendiglock_v_dzhinsah.mp3
+            /tracks/shou_ulits_getto_2_10.mp3
+            /tracks/shou_ulits_getto_2_5_bez_filtrov_feat_st_kid_sole_prod_by_lil_smooky.mp3
+            /tracks/shou_ulits_getto_2_5_cchaste_prod_by_lil_smooky.mp3
+            /tracks/shou_ulits_getto_2_5_flou.mp3
+            /tracks/shou_ulits_getto_2_5_kogda_gasnet_svet_feat_obladaet_prod_by_breezey_muzik.mp3
+            /tracks/shou_ulits_getto_2_5_podhodyaschiy_den_prod_by_lil_smooky.mp3
+            /tracks/shou_ulits_getto_2_5_shou_mast_gou_on_feat_vladi_prod_by_lil_smooky.mp3
+            /tracks/shou_ulits_getto_2_5_soundcloud_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3
+            /tracks/shou_ulits_getto_2_5_vremya_feat_slim_prod_by_breezey_muzik.mp3
+            /tracks/shou_ulits_getto_2_5_vyshe_vseh_feat_tveth_prod_by_lil_smooky_x_hustla_beats.mp3
+            /tracks/shou_ulits_getto_2_blizhe.mp3
+            /tracks/shou_ulits_getto_2_haypim_dj_rokit_prod.mp3
+            /tracks/shou_ulits_getto_2_leggo.mp3
+            /tracks/shou_ulits_getto_2_nou.mp3
+            /tracks/shou_ulits_getto_2_svezh_i_molodbez_hiro.mp3
+            /tracks/shou_ulits_getto_2_trep_hata.mp3
+            /tracks/shou_ulits_getto_2_vo_vse_kluby_iz_niotkuda.mp3
+            /tracks/ss20_soundcloud_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3
+            /tracks/ss20_vvs_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3
+            /tracks/tozhe_albom_nazvanie_odinakovye_shou_ulits_getto4eu3_prod.mp3
+            /tracks/tozhe_albom_nazvanie_odinakovye_tripuem_prod_by_lil_smooky.mp3
+            /tracks/tozhe_albom_nazvanie_odinakovye_yanix_big_mama.mp3
+            /tracks/trendsetter_fendiglock_dvizhet.mp3
+            /tracks/trendsetter_fendiglock_goofy.mp3
+            /tracks/trendsetter_fendiglock_luchshe.mp3
+            /tracks/trendsetter_fendiglock_shans.mp3
+            /tracks/trendsetter_fendiglock_v_otele.mp3
+            /tracks/trendsetter_fendiglock_zapad.mp3
+            /tracks/yanix_18plus_prod_by_lil_smooky.mp3
+            /tracks/yanix_1_papasita_prod_by_breezey_muzik.mp3
+            /tracks/yanix_200_loshadey_feat_loc.mp3
+            /tracks/yanix_4_level_ap_prod_by_breezey_muzik.mp3
+            /tracks/yanix_5_germes_prod_by_lil_smooky_x_flash_youngin.mp3
+            /tracks/yanix_6_nayt_layf_feat_lsp_prod_by_breezey_muzik.mp3
+            /tracks/yanix_boy_feat_loc.mp3
+            /tracks/yanix_cvush_prod_by_lil_smooky.mp3
+            /tracks/yanix_dolzhen_vyigrat_feat_sil_a_prod_by_lil_smooky.mp3
+            /tracks/yanix_soundcloud_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3
+            /tracks/36360202
+            /tracks/30212997
+            /tracks/81874002
+      - name: Verify audio and print title, artist, format and durations
+        run: |
+          python3 -I - <<'PY'
+          import os,subprocess,re,sys,json,hashlib
+          from pathlib import Path
+          sys.path.insert(0,os.path.join(os.environ['RUNNER_TEMP'],'reader'))
+          import imageio_ffmpeg, mutagen
+          bin=imageio_ffmpeg.get_ffmpeg_exe()
+          def read_tags(file):
+              doc=mutagen.File(file,easy=True)
+              if doc is None: return ['',[],'','']
+              def tags(key):
+                  return [re.sub(r'[\x00-\x1f]+',' ',str(t)).strip()[:155] for t in (doc.get(key) or [])[:6]]
+              return [(tags('title') or [''])[0],tags('artist'),(tags('album') or [''])[0],(tags('tracknumber') or [''])[0][:10]]
+          def inspect(name,expected):
+              f=Path('tracks',name)
+              assert not f.is_symlink() and f.is_file()
+              data=f.read_bytes()
+              assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==expected
+              fmt='flac' if data[:4]==b'fLaC' else 'mov' if data[4:8]==b'ftyp' else 'mp3' if data.startswith(b'ID3') or (data[0]==255 and data[1]&0xe6==0xe2) else 'unknown'
+              try: title,artists,album,num=read_tags(f)
+              except Exception: title,artists,album,num='',[],'',''
+              r=subprocess.run([bin,'-nostdin','-hide_banner','-xerror','-nostats','-protocol_whitelist','file','-f',fmt,'-i',str(f),'-map','0:a:0','-progress','pipe:1','-f','hash','-hash','sha256','pipe:1'],capture_output=True,timeout=60)
+              match=re.search(rb'Duration:\s*(\d+):(\d+):(\d+\.\d+)',r.stderr)
+              ms=round((int(match[1])*3600+int(match[2])*60+float(match[3]))*1000) if match else 0
+              decoded=round(int((re.findall(rb'out_time_us=(\d+)',r.stdout) or [b'0'])[-1])/1000)
+              digest=re.search(rb'SHA256=([a-f0-9]{64})',r.stdout)
+              dupe=seen.setdefault(digest[1],name) if digest and not r.returncode else None
+              return [name,title,artists,fmt,ms,decoded,r.returncode,b'progress=end' in r.stdout,album,num,dupe if dupe!=name else '']
+          seen={}
+          for key,h in [["30212993.mp3","83d39816c3445f1a5b8752e36e90c99b56577c96"],["30212994.mp3","e55c804e6879e03be508612efd583061c7d7c9ae"],["30212999.mp3","4c44c2334a7c910a06f5da10c0a565bdae4e5fac"],["30213002.mp3","b86bc0a04ba46178d7c714cda7216e82205aa1e7"],["36360201.mp3","3cb66981e7c71daad05e54578596dcce636d0361"],["36360202.mp3","4bb6db6c5258d6981058e09cd8f8120802bd48c1"],["36360203.mp3","9a6c1e8bc0afadfe6db17cf52b0a4cb1bba6f814"],["36360205.mp3","31c67addb80d360a91aaa257a08fac63370a6c76"],["46489657.mp3","462741bcfdfc2bd9f03bd6b5295128eda0ad500f"],["FENDIGLOCK/ECSTASY/fendiglock_\u0430\u0441\u043f\u0435\u043a\u0442\u044b.mp3","203a50b2352c8b3549c1dadc735c8996b4c35903"],["FENDIGLOCK/ECSTASY/fendiglock_\u0434\u043e\u0437\u0430.mp3","de4198b0d238cf1f80dd94a18aef0fc1da522093"],["FENDIGLOCK/ECSTASY/fendiglock_\u0438\u043d\u0442\u0440\u043e\u0432\u0435\u0440\u0442.mp3","3565f1fc9f54b67e3f61d7f5586b1ea35a51100e"],["FENDIGLOCK/ECSTASY/fendiglock_\u043c\u043e\u0437\u0433\u0438.mp3","0ebc7923d0f8c4c79fac18fa34c92db8607ca5cc"],["FENDIGLOCK/ECSTASY/fendiglock_\u043d\u044e\u0434\u0441\u044b.mp3","0105e6daf68bcd8fd9fa8c3b4c7a86321234a7de"],["FENDIGLOCK/ECSTASY/fendiglock_\u043f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442.mp3","2c3349b5cf9d33b329a479de6d87e5c8a388233f"],["FENDIGLOCK/ECSTASY/fendiglock_\u043f\u0440\u043e\u0441\u0432\u0435\u0442\u043b\u0435\u043d\u0438\u0435.mp3","cb1763f975563cda937654ff1182adf55335b571"],["FENDIGLOCK/ECSTASY/fendiglock_\u0442\u0438\u0444\u0444\u0430\u043d\u0438.mp3","185e4033638322ecceedd835ada80c56c8fe9cec"],["FENDIGLOCK/ECSTASY/fendiglock_\u0445\u0438\u043f\u043f\u0438.mp3","2b69cfe645c919f2460aa6249bc81fec40be4fef"],["FENDIGLOCK/ECSTASY/fendiglock_\u044d\u0439\u0444\u0435\u043b\u0435\u0432\u0430_\u0431\u0430\u0448\u043d\u044f.mp3","04499349e672fecb9577bc3e32050de986a3b832"],["FENDIGLOCK/ECSTASY/fendiglock_\u044f\u043f\u043e\u043d\u0441\u043a\u0430\u044f_\u0444\u0430\u043d\u0442\u0430.mp3","a7cb084b56798773d71f4f2f7dcacfd2f86424d7"],["FENDIGLOCK/OXANA_RADIO/fendiglock_rasta.mp3","6c93849e424a27b970a950080d3cedab5345e8fa"],["FENDIGLOCK/OXANA_RADIO/fendiglock_\u0432\u044b\u0448\u0435.mp3","7b128d33c8f1e1711f2e4db93cdb3cc7f0ab4852"],["FENDIGLOCK/OXANA_RADIO/fendiglock_\u043a\u0440\u0438\u043a\u0435\u0442.mp3","6af6eb43471aa447dca858cc693b5487bee36fba"],["FENDIGLOCK/OXANA_RADIO/fendiglock_\u043a\u0443\u043d\u0438.mp3","731940426015eb2252354a2e1d37d6de639b76e9"],["FENDIGLOCK/PLL_PARTY/fendiglock_ysl_denim.mp3","b21f05b5a5f32b0a7a3cfc65b470920a65bb1bc4"],["FENDIGLOCK/PLL_PARTY/fendiglock_\u0432\u043e\u0441\u0435\u043c\u044c.mp3","c3e8befe8303d650136e3dbe5991378386bb524d"],["FENDIGLOCK/PLL_PARTY/fendiglock_\u043c\u0435\u0434\u043b\u0435\u043d\u043d\u043e.mp3","3dc8176babd669526e96a04a46b1c5d45a903b7c"],["FENDIGLOCK/PLL_PARTY/fendiglock_\u043f\u043e\u043a\u0430.mp3","7e973b1ed7530a6d12f03a1ce55aeb4d905c61fe"],["FENDIGLOCK/PLL_PARTY/fendiglock_\u0441\u0438\u043d\u0438\u0435_\u043c\u0438\u0433\u0430\u043b\u043a\u0438.mp3","123114f08d7ed79845fe6dc889337c8c82d68c83"],["FENDIGLOCK/RUPLUGG/fendiglock_ahegao.mp3","44b8bef5f73b37e51473239abac5986c311456c9"],["FENDIGLOCK/RUPLUGG/fendiglock_larisa_flow.mp3","bb72c8bbe385bec8e00bbba26d3541cb50bb90aa"],["FENDIGLOCK/RUPLUGG/fendiglock_lolita.mp3","5771aceee7cb754b06b8b9daad8058380f05c2f6"],["FENDIGLOCK/RUPLUGG/fendiglock_mozart.mp3","9ecb220f3d6088e1069bb02d73a7859af20034c6"],["FENDIGLOCK/RUPLUGG/fendiglock_\u0432_\u0434\u0436\u0438\u043d\u0441\u0430\u0445.mp3","a9cdf5c384ea91355b028e75e1d18039ea81b1a2"],["FENDIGLOCK/RUPLUGG/fendiglock_\u043d\u0435_\u0442\u0430\u043a\u043e\u0439.mp3","0043bff46c326c33e172adc3a33f720b6c6ad2c4"],["FENDIGLOCK/RUPLUGG/fendiglock_\u0443\u0441\u0442\u0430\u043b.mp3","f39549c4c5dd5aa4f55b0ed13807db71575e0a28"],["FENDIGLOCK/TRENDSETTER/fendiglock_goofy.mp3","e5853f37b026122082333cb41a348606f98071e0"],["FENDIGLOCK/TRENDSETTER/fendiglock_\u0432_\u043e\u0442\u0435\u043b\u0435.mp3","a46699f2a2f1ee698d88c6fbd07f0a4ed42e0813"],["FENDIGLOCK/TRENDSETTER/fendiglock_\u0434\u0432\u0438\u0436\u0435\u0442.mp3","0a3ce1819ca8a52fc63cb25ee3f3904e9be83c5f"],["FENDIGLOCK/TRENDSETTER/fendiglock_\u0437\u0430\u043f\u0430\u0434.mp3","de88163b00596490d5b44824f87c0ef648f3c5e5"],["FENDIGLOCK/TRENDSETTER/fendiglock_\u043b\u0443\u0447\u0448\u0435.mp3","08236280ef466eb20d61f581e1c3f5f6b1f02363"],["FENDIGLOCK/TRENDSETTER/fendiglock_\u0440\u0430\u043d\u0434\u0435\u0432\u0443.mp3","6f56a825ebf9e3b8aad919d00568f8469bb77b25"],["FENDIGLOCK/TRENDSETTER/fendiglock_\u0448\u0430\u043d\u0441.mp3","901752b74d632f14f248e6436cda3786a1a9165a"],["bla_bla_land_sovm_s_thomas_mraz_feat_thomas_mraz_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3","a1ea911197f35c5c8d63792d934934aa9bead948"],["block_star_benkroll_yselover_pro.mp3","d835a76ff0c7c293ee9b8e02ba129321985e6f75"],["block_star_boom_breezey_muzik_prod.mp3","c228ab2e4944db79865054055fd18ab7908ada1c"],["block_star_feat_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3","eee3996ecd5374282ad314fdbbc426b446be3f3c"],["block_star_nichego_ili_vse_li.mp3","795903e6dfe88669048d620d5b9fd1b4da050663"],["block_star_salyut_lil_smooky_prod.mp3","efaa3754eb9537174cd76247ea71babb96a58c34"],["block_star_soundcloud_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3","e465d7b28cf929ce5164b85d8a765a260ea1edef"],["block_star_tot_samyy_tip_lil.mp3","0462b038aacbf16e498918fb8999d270b13929ca"],["block_star_ya_dal_ey_shans_prod_by_breezey_muzik_and_lil_smooky.mp3","b72364f57784a39b3069a6c707199d1814cc915c"],["deti_rave_aaaa.mp3","6257601b9565dd8a940e34f8128794fc771269fd"],["deti_rave_bbbb.mp3","f350ba86ded16a9caf8276eb3f24b89c0e99e29d"],["deti_rave_china_town_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3","46f48db1dffb040061a18618a86b941d204479ec"],["deti_rave_sensation_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3","9f83475460f70e9969af6b5fb77bb78d306e0b87"],["deti_rave_soundcloud_forhub.mp3","ab46e185aaa0c5390ea36bcfd50f21f0924bc2a1"],["deti_rave_soundcloud_forhub_soundcloud.mp3","3a6269847312c4fdb4b78092237978f354e9606b"],["deti_rave_soundcloud_forhub_soundcloud2.mp3","66e8e6a7f3578b1dbe0dca52174acd8aecc11d3a"],["deti_rave_soundcloud_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3","bc5e370b9bca0ebab567b37be4229a0da02bff7b"],["deti_rave_sss.mp3","ad539a383b8698b2b3241285848ed05a0e282a33"],["ecstasy_fendiglock_tiffani.mp3","185e4033638322ecceedd835ada80c56c8fe9cec"],["ecstasy_fendiglock_yaponskaya_fanta.mp3","a7cb084b56798773d71f4f2f7dcacfd2f86424d7"],["ecstasy_svyatoy_istochnik_outro.mp3","5d5c69db1cd44221bcf91edb0a91811989e15973"],["fendiglock_gle.mp3","fe546cc272b70e9bd56bf55188be15c5c2e9382d"],["fendiglock_s3x_deleted_bolno.mp3","234c6f18a60ba74c213af9d8729fb9298ec43967"],["fendiglock_s3x_deleted_botegga.mp3","0c9c80d647b1384f081cd1f959acb12a77c0be31"],["fendiglock_s3x_deleted_kak_frik_feat_thrill_pill.mp3","f728a1ef5b4c6ff610d6cca736a8699ac29c6c52"],["fendiglock_s3x_deleted_resnitsy_feat_hofmannita.mp3","1b9d288e68bc21fa326723a927b041c4bf043f3d"],["fendiglock_s3x_deleted_salvador_dali.mp3","2f369796abbd9f1225264688aaac19267c95577a"],["fendiglock_soundcloud_god.mp3","bcffb7a6ae605ad6b059292eac08bfb00a69cf39"],["fendiglock_\u0432_\u043e\u0447\u0435\u0440\u0435\u0434\u043d\u043e\u0439_\u0440\u0430\u0437.mp3","48a41040bee50c97fd9325dbb90f2e48b8fd569e"],["fendiglock_\u0432\u0435\u0447\u043d\u043e_\u0437\u0430\u043d\u044f\u0442.mp3","25d63a5a5538642b7eed148731caa3205b5ecd0f"],["fendiglock_\u0432\u043e\u0441\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u044f.mp3","f78dabcf60c7300aa9945e757a259497001bf139"],["fendiglock_\u0434\u043e\u0440\u043e\u0433\u043e\u0435.mp3","0eb173d6a4c5c3ab42b9b87381296e309de73a91"],["morphy_morphy_dry_lips_freestyle.mp3","62123437e61b6d9d2ea65d9cf33ead55a2a0e1a5"],["oxana_radio_fendiglock_kriket.mp3","6af6eb43471aa447dca858cc693b5487bee36fba"],["oxana_radio_fendiglock_kuni.mp3","731940426015eb2252354a2e1d37d6de639b76e9"],["oxana_radio_fendiglock_rasta.mp3","6c93849e424a27b970a950080d3cedab5345e8fa"],["oxana_radio_fendiglock_vyshe.mp3","7b128d33c8f1e1711f2e4db93cdb3cc7f0ab4852"],["pll_party_fendiglock_medlenno.mp3","3dc8176babd669526e96a04a46b1c5d45a903b7c"],["pll_party_fendiglock_poka.mp3","7e973b1ed7530a6d12f03a1ce55aeb4d905c61fe"],["pll_party_fendiglock_sinie_migalki.mp3","123114f08d7ed79845fe6dc889337c8c82d68c83"],["pll_party_fendiglock_vosem.mp3","c3e8befe8303d650136e3dbe5991378386bb524d"],["pll_party_fendiglock_ysl_denim.mp3","b21f05b5a5f32b0a7a3cfc65b470920a65bb1bc4"],["ruplugg_axerao_sefon_pro.mp3","44b8bef5f73b37e51473239abac5986c311456c9"],["ruplugg_fendiglock_larisa_flow.mp3","bb72c8bbe385bec8e00bbba26d3541cb50bb90aa"],["ruplugg_fendiglock_lolita.mp3","5771aceee7cb754b06b8b9daad8058380f05c2f6"],["ruplugg_fendiglock_mozart.mp3","9ecb220f3d6088e1069bb02d73a7859af20034c6"],["ruplugg_fendiglock_ne_takoy.mp3","0043bff46c326c33e172adc3a33f720b6c6ad2c4"],["ruplugg_fendiglock_ustal.mp3","f39549c4c5dd5aa4f55b0ed13807db71575e0a28"],["ruplugg_fendiglock_v_dzhinsah.mp3","a9cdf5c384ea91355b028e75e1d18039ea81b1a2"],["shou_ulits_getto_2_10.mp3","3f85ed84416828a9d354c480a4292352c0a852ab"],["shou_ulits_getto_2_5_bez_filtrov_feat_st_kid_sole_prod_by_lil_smooky.mp3","aac945f602159c60acee97bb2de6e905672dd351"],["shou_ulits_getto_2_5_cchaste_prod_by_lil_smooky.mp3","f72590103c81a3e25453e1bf0438dfbc637f5eca"],["shou_ulits_getto_2_5_flou.mp3","8a982a32012c6b1846b7867549d511157dd9ae54"],["shou_ulits_getto_2_5_kogda_gasnet_svet_feat_obladaet_prod_by_breezey_muzik.mp3","824eff66815e71ab9c2744d0a9fbc02ef61cd89f"],["shou_ulits_getto_2_5_podhodyaschiy_den_prod_by_lil_smooky.mp3","bca6205169e0636e83f07fd41fac30814364238d"],["shou_ulits_getto_2_5_shou_mast_gou_on_feat_vladi_prod_by_lil_smooky.mp3","5005aa04fd4f82b79342fc456ffc306d4e0ec478"],["shou_ulits_getto_2_5_soundcloud_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3","b19546dd19d3b248010149750b46fd58f6d84703"],["shou_ulits_getto_2_5_vremya_feat_slim_prod_by_breezey_muzik.mp3","4a02020929a504cc99839e28988995d61d20faae"],["shou_ulits_getto_2_5_vyshe_vseh_feat_tveth_prod_by_lil_smooky_x_hustla_beats.mp3","065118b628c2cb65a45b82084e5da256fd76f5a6"],["shou_ulits_getto_2_blizhe.mp3","ccbb64cff72adebbb293262f0e5e8e8d448e57e1"],["shou_ulits_getto_2_haypim_dj_rokit_prod.mp3","9aa5c0aea252276645e7a460189fbb8880e95529"],["shou_ulits_getto_2_leggo.mp3","19892edc7db7cba44f54bd30fb57deefcf45c364"],["shou_ulits_getto_2_nou.mp3","8da85de3d7786d9f2ce429938e09b2b4273864c5"],["shou_ulits_getto_2_svezh_i_molodbez_hiro.mp3","b65cb7c94186c7544c78fbab160ee3ee98a29712"],["shou_ulits_getto_2_trep_hata.mp3","6d99813b7ae8f0d555914854ab8469b1b2e847f6"],["shou_ulits_getto_2_vo_vse_kluby_iz_niotkuda.mp3","fb31d6d286439f7ac1a5ec622c8f920350cfd523"],["ss20_soundcloud_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3","ecfb0c391f3169a7eeced453452641818228d895"],["ss20_vvs_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3","694684943bd5144772aadc22152db22cc1b5aa3b"],["tozhe_albom_nazvanie_odinakovye_shou_ulits_getto4eu3_prod.mp3","e7ced203d698bfadf2adfc6c839c694b40510d77"],["tozhe_albom_nazvanie_odinakovye_tripuem_prod_by_lil_smooky.mp3","3db77d69eca31005b744a6c4adcd764dad3a9f63"],["tozhe_albom_nazvanie_odinakovye_yanix_big_mama.mp3","5a0b60efa033b5083f4c2a84bd94e5d4734ec3fa"],["trendsetter_fendiglock_dvizhet.mp3","0a3ce1819ca8a52fc63cb25ee3f3904e9be83c5f"],["trendsetter_fendiglock_goofy.mp3","e5853f37b026122082333cb41a348606f98071e0"],["trendsetter_fendiglock_luchshe.mp3","08236280ef466eb20d61f581e1c3f5f6b1f02363"],["trendsetter_fendiglock_shans.mp3","901752b74d632f14f248e6436cda3786a1a9165a"],["trendsetter_fendiglock_v_otele.mp3","a46699f2a2f1ee698d88c6fbd07f0a4ed42e0813"],["trendsetter_fendiglock_zapad.mp3","de88163b00596490d5b44824f87c0ef648f3c5e5"],["yanix_18plus_prod_by_lil_smooky.mp3","e24378f02116325ac45456e31822d7f685b845d2"],["yanix_1_papasita_prod_by_breezey_muzik.mp3","a0dbe4415c9c2a7fe5be7f94830f909136473f65"],["yanix_200_loshadey_feat_loc.mp3","a614b9925c2c7d89a78e506b325bef9d2227d61e"],["yanix_4_level_ap_prod_by_breezey_muzik.mp3","9bcc2a025fa387abe1eb159839f170dd30d45f99"],["yanix_5_germes_prod_by_lil_smooky_x_flash_youngin.mp3","31d32506ebe9969f9b01701ec12e85d134661588"],["yanix_6_nayt_layf_feat_lsp_prod_by_breezey_muzik.mp3","6ddc5b02ae6b0f0b83dc1d4ed53e8f98b85532f8"],["yanix_boy_feat_loc.mp3","43d5c3c9b9ba80f2662efcee53089f79ee468b1e"],["yanix_cvush_prod_by_lil_smooky.mp3","6efd0815f471c2ad548eeb2ed16d64d4f70ffb00"],["yanix_dolzhen_vyigrat_feat_sil_a_prod_by_lil_smooky.mp3","d911054a87151ee44c8946b1ff8c6d43ff54b946"],["yanix_soundcloud_forhub_soundcloud_to_mp3_forhub_soundcloud_to_mp3.mp3","edca153a6e125cb4daa9e5386e7e10435d09419d"],["36360202","be497bbd5810ca8a4dcfe3c4d6dff9c85421d29e"],["30212997","d328c2c2c097c12ae26fd5462039bddb03634e13"],["81874002","344ae55f28c34994b63b662ffacc752074e2d4a0"]]:
+              try: row=inspect(key,h)
+              except Exception as exc: row=[key,type(exc).__name__]
+              print('META31 '+json.dumps(row,ensure_ascii=False,separators=(',',':')),flush=True)
+
+          PY
